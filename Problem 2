@@ -12,4 +12,4 @@ Test 1: Figma allignment should be check first like logo, placeholder and all th
 Test 2: Check the route of both the links "Login" and Register
 Test 3: Refresh browser of both page and check it status and also is string input is disappearing on reload
 Test 4: Paste 15000 letters to the input to is it giving the right result
-Test 5: Check that keyboard input are working to switch to submit button
+Test 5: Check that keyboard input are working to switch to submit button like tab and Enter key
