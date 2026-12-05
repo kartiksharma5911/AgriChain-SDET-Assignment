@@ -6,6 +6,7 @@ Test 4: Special character and whitespace with alphabet "ab@! g" and click submt 
 Test 5: All different string "abcdefg" and click on submit and out put should be "6"
 Test 6: One Case for checking the "Back to Home" that it is working properly and returning the main input page
 
+***********************************************************************************************************************************************************
 
 Manual Cases:
 Test 1: Figma allignment should be check first like logo, placeholder and all the allignments
@@ -13,3 +14,25 @@ Test 2: Check the route of both the links "Login" and Register
 Test 3: Refresh browser of both page and check it status and also is string input is disappearing on reload
 Test 4: Paste 15000 letters to the input to is it giving the right result
 Test 5: Check that keyboard input are working to switch to submit button like tab and Enter key
+
+***********************************************************************************************************************************************************
+
+Automation Script for Test 1:
+
+driver = webdriver.Chrome()
+try:
+    driver.get("https://agrichain.com/qa/input")
+    input_field = driver.find_element(By.ID, "input-field")
+    input_field.send_keys("abcabcbb")
+    submit_btn = driver.find_element(By.ID, "submit-btn")
+    submit_btn.click()
+
+    output_element = WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located((By.ID, "output"))
+    )
+    actual_output = output_element.text.strip()
+    assert actual_output == "3", f"Test Case Failed: Expected '3', but got '{actual_output}'"
+    print("Test 1 Passed: Output is 3")
+
+finally:
+    driver.quit()
